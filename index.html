@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neha Vajrala — Personal Archive</title>
+<meta name="claude:search" content="A personal portfolio site styled like a retro desktop archive, with folder tabs, paper sheets, polaroid photos and handwritten notes. Visitors flip through tabs for a bio, résumé, creative work, a personality inventory with awards, extracurricular activities, and academic artifacts such as a research poster and robot CAD renders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -522,6 +523,396 @@
   .bars .fill{height:100%; border-radius:5px;}
   .bars .n{text-align:right;}
 
+  /* ================= 06 INVENTORY & HONORS ================= */
+  .finep{
+    position:relative;
+    align-self:center;
+    margin:10px 8px;
+    background:var(--lime);
+    padding:18px 22px 16px;
+    font-family:'Caveat', cursive;
+    font-size:21px;
+    line-height:1.25;
+    color:var(--ink);
+    transform:rotate(1.2deg);
+    box-shadow:5px 6px 0 rgba(28,26,43,0.18);
+  }
+  .finep b{font-weight:700; color:var(--pink);}
+  .finep::before{
+    content:""; position:absolute; top:-10px; left:40%;
+    width:78px; height:22px; transform:rotate(-4deg);
+    background:rgba(140,123,255,0.45);
+  }
+  .inv-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(min(100%,290px), 1fr));
+    gap:26px 22px;
+  }
+  .inv-card{
+    position:relative;
+    background:
+      linear-gradient(var(--pink),var(--pink)) 0 52px/100% 2px no-repeat,
+      repeating-linear-gradient(transparent 0 25px, rgba(77,160,234,0.22) 25px 26px) 0 54px/100% calc(100% - 54px) no-repeat,
+      #fffdf6;
+    border:2px solid var(--ink);
+    border-radius:10px;
+    padding:14px 18px 20px;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .inv-card:hover{transform:translate(-2px,-3px); box-shadow:8px 8px 0 var(--periwinkle);}
+  .inv-card .top{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    font-family:'VT323', monospace; font-size:17px; letter-spacing:1px;
+    color:var(--ink-soft); height:30px;
+  }
+  .inv-card .top .no{color:var(--pink);}
+  .inv-card .res{
+    font-family:'Unbounded', sans-serif; font-weight:900;
+    font-size:clamp(24px,2.6vw,30px); line-height:1.05;
+    color:var(--pink); margin:16px 0 4px;
+  }
+  .inv-card .sub{font-family:'VT323', monospace; font-size:17px; color:var(--ink-soft); letter-spacing:.5px;}
+  .viz{margin:14px 0 6px; min-height:96px; display:flex; align-items:center;}
+  .viz .bars{width:100%; margin:0;}
+  .two{display:grid; gap:12px; margin-top:12px;}
+  .two .lbl{
+    display:inline-block; font-family:'VT323', monospace; font-size:15px; letter-spacing:1px;
+    padding:1px 9px; border-radius:4px; margin-bottom:4px;
+  }
+  .two .plus .lbl{background:var(--lime); color:var(--ink);}
+  .two .minus .lbl{border:1.5px solid var(--pink); color:var(--pink);}
+  .two p{font-size:14px; line-height:1.6; max-width:none;}
+
+  /* compass */
+  .compass{width:108px; height:108px; flex:none;}
+  .compass-row{display:flex; gap:16px; align-items:center;}
+  .compass-row .k{font-family:'VT323', monospace; font-size:16px; line-height:1.35; color:var(--ink-soft);}
+  .compass-row .k b{color:var(--ink); font-family:'Unbounded',sans-serif; font-size:12px;}
+
+  /* 16p axes */
+  .axes{list-style:none; width:100%;}
+  .axes li{
+    display:grid; grid-template-columns:22px 1fr 22px; gap:8px; align-items:center;
+    font-family:'Unbounded', sans-serif; font-weight:800; font-size:12px; color:var(--ink);
+    line-height:1; padding:4px 0; max-width:none;
+  }
+  .axes li span:last-child{color:#b3abc9; text-align:right;}
+  .axes .rail{position:relative; height:10px; border-radius:6px; background:#ece2cc;}
+  .axes .rail::before{content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:#cfc3a3;}
+  .axes .dot{
+    position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px;
+    border-radius:50%; background:var(--pink); border:2px solid var(--ink);
+  }
+
+  /* disc mini charts */
+  .disc{display:flex; gap:22px; width:100%; justify-content:center;}
+  .disc figure{flex:1; max-width:150px;}
+  .disc .plot{
+    height:84px; display:flex; align-items:flex-end; gap:6px;
+    border-bottom:2px solid var(--ink); padding:0 4px;
+    background:repeating-linear-gradient(transparent 0 20px, rgba(28,26,43,0.08) 20px 21px);
+  }
+  .disc .plot i{flex:1; border:1.5px solid var(--ink); border-bottom:0; border-radius:3px 3px 0 0;}
+  .disc .letters{display:flex; gap:6px; padding:3px 4px 0; font-family:'Unbounded',sans-serif; font-weight:800; font-size:11px;}
+  .disc .letters span{flex:1; text-align:center;}
+  .disc figcaption{font-family:'VT323', monospace; font-size:15px; text-align:center; color:var(--ink-soft); margin-top:2px;}
+
+  .shape-no{
+    font-family:'Unbounded', sans-serif; font-weight:900; font-size:78px; line-height:.9;
+    color:transparent; -webkit-text-stroke:2px var(--ink);
+    text-shadow:5px 5px 0 var(--cyan);
+  }
+  .shape-row{display:flex; align-items:center; gap:18px;}
+  .shape-row .k{font-family:'Caveat', cursive; font-size:21px; line-height:1.15; color:var(--ink);}
+
+  /* certificates: ticket */
+  .ticket{
+    display:grid; grid-template-columns:118px minmax(0,1fr);
+    max-width:640px;
+    background:#fff;
+    border:2px solid var(--ink);
+    border-radius:14px;
+    box-shadow:6px 6px 0 var(--cyan);
+    overflow:hidden;
+  }
+  .ticket .stub{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background:var(--ink); color:var(--lime);
+    border-right:3px dashed var(--paper);
+    font-family:'VT323', monospace; font-size:16px; letter-spacing:2px; text-align:center;
+    padding:14px 8px;
+  }
+  .ticket .stub b{font-family:'Unbounded',sans-serif; font-size:26px; color:var(--paper); letter-spacing:0;}
+  .ticket .body{padding:20px 24px;}
+  .ticket .stamp{font-family:'VT323', monospace; font-size:15px; letter-spacing:1.5px; color:var(--periwinkle);}
+  .ticket h3{font-family:'Unbounded', sans-serif; font-size:clamp(17px,2vw,21px); margin:4px 0 6px; line-height:1.2;}
+
+  /* achievements */
+  .award-feature{
+    display:grid; grid-template-columns:minmax(0,190px) minmax(0,1fr); gap:28px; align-items:center;
+    background:#fffdf6; border:2px solid var(--ink); border-radius:14px;
+    padding:22px; margin-bottom:22px; position:relative;
+    box-shadow:6px 6px 0 var(--pink);
+  }
+  .award-feature .thumb{
+    background:#fff; padding:8px; transform:rotate(-2deg);
+    box-shadow:0 8px 16px rgba(28,26,43,0.22); cursor:zoom-in;
+  }
+  .award-feature .thumb img{width:100%; display:block; aspect-ratio:3/4; object-fit:cover; object-position:top;}
+  .award-feature h3{font-family:'Unbounded', sans-serif; font-weight:900; font-size:clamp(22px,3vw,30px); line-height:1.08; margin:6px 0 8px;}
+  .rosette{
+    position:absolute; top:-20px; right:22px; width:84px; height:84px;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    border-radius:50%;
+    background:radial-gradient(circle, #fff 0 52%, var(--periwinkle) 53% 62%, #fff 63% 66%, var(--periwinkle) 67%);
+    border:2px solid var(--ink);
+    font-family:'Unbounded', sans-serif; font-weight:900; font-size:22px; color:var(--ink); line-height:1;
+    transform:rotate(8deg);
+  }
+  .rosette small{font-family:'VT323', monospace; font-size:13px; font-weight:400; letter-spacing:1px;}
+  .rosette::before, .rosette::after{
+    content:""; position:absolute; bottom:-30px; width:20px; height:36px; z-index:-1;
+    background:var(--pink); border:2px solid var(--ink);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  }
+  .rosette::before{left:18px; transform:rotate(14deg);}
+  .rosette::after{right:18px; transform:rotate(-14deg);}
+  .badge-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,250px),1fr)); gap:14px;}
+  .badge{
+    display:grid; grid-template-columns:52px minmax(0,1fr); gap:14px; align-items:center;
+    background:#fffdf6; border:2px solid var(--ink); border-radius:12px; padding:14px 16px;
+    box-shadow:4px 4px 0 rgba(0,0,0,0.12);
+  }
+  .badge .seal{
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded', sans-serif; font-weight:900; font-size:15px; color:var(--ink);
+    border:2px solid var(--ink);
+    box-shadow:inset 0 0 0 4px #fffdf6, inset 0 0 0 6px var(--ink);
+  }
+  .badge .stamp{font-family:'VT323', monospace; font-size:14px; letter-spacing:1.5px; color:var(--periwinkle);}
+  .badge h3{font-family:'Unbounded', sans-serif; font-size:14px; line-height:1.25; margin:2px 0 3px;}
+  .badge p{font-size:13px; line-height:1.5;}
+
+  .moved{
+    all:unset; cursor:pointer;
+    display:inline-flex; gap:8px; align-items:center;
+    font-family:'VT323', monospace; font-size:18px; letter-spacing:1px;
+    background:var(--ink); color:var(--lime);
+    padding:8px 16px; border-radius:8px; margin-top:16px;
+    box-shadow:3px 3px 0 var(--periwinkle);
+  }
+  .moved:hover{transform:translate(-1px,-1px);}
+  .moved:focus-visible{outline:3px solid var(--pink); outline-offset:2px;}
+
+  /* ================= 07 EXTRACURRICULARS ================= */
+  .motto{
+    font-family:'Caveat', cursive; font-size:clamp(24px,3vw,30px); line-height:1.1;
+    color:var(--ink); margin:-6px 0 22px;
+  }
+  .motto mark{background:linear-gradient(transparent 55%, rgba(255,47,160,0.32) 55%); color:inherit; padding:0 4px;}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-family:'VT323', monospace; font-size:16px; color:var(--ink-soft); margin-bottom:12px;}
+  .legend span::before, .ec-index a::before{
+    content:""; display:inline-block; width:10px; height:10px; border-radius:50%;
+    margin-right:6px; background:var(--c); border:1.5px solid var(--ink); vertical-align:-1px;
+  }
+  .ec-index{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .ec-index a{
+    font-family:'VT323', monospace; font-size:16px; text-decoration:none;
+    border:2px solid var(--ink); background:#fff; padding:4px 12px; border-radius:20px;
+    transition:background .15s ease;
+  }
+  .ec-index a:hover{background:var(--c);}
+  .civic{--c:var(--pink);} .build{--c:var(--cyan);} .biz{--c:var(--lime);} .comm{--c:var(--periwinkle);}
+
+  .ec{
+    display:grid;
+    grid-template-columns:minmax(0,270px) minmax(0,1fr);
+    grid-template-areas:"pics text";
+    gap:24px 40px;
+    padding:46px 0 42px;
+    border-bottom:2px dashed #d8cdae;
+    scroll-margin-top:90px;
+  }
+  .ec:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,270px); grid-template-areas:"text pics";}
+  .ec:last-of-type{border-bottom:0;}
+  .ec .pics{grid-area:pics; position:relative; align-self:start; height:330px; margin-top:6px;}
+  .ec .text{grid-area:text;}
+  .ec .sticker{
+    display:inline-block;
+    font-family:'VT323', monospace; font-size:15px; letter-spacing:1.5px;
+    background:var(--c); color:var(--ink);
+    border:1.5px solid var(--ink); border-radius:4px;
+    padding:1px 10px; transform:rotate(-2deg); margin-bottom:10px;
+  }
+  .ec h3{font-family:'Unbounded', sans-serif; font-weight:800; font-size:clamp(19px,2.2vw,23px); line-height:1.15; color:var(--ink);}
+  .ec .role{font-family:'VT323', monospace; font-size:18px; color:var(--pink); letter-spacing:.5px; margin:6px 0 14px;}
+  .ec .text p{margin-bottom:12px;}
+  .ec .text p:last-of-type{margin-bottom:0;}
+  .left{
+    margin-top:16px; padding:10px 16px 12px;
+    border-left:4px solid var(--c);
+    background:rgba(255,255,255,0.55);
+    border-radius:0 8px 8px 0;
+    max-width:44ch;
+  }
+  .left b{display:block; font-family:'Caveat', cursive; font-size:22px; color:var(--pink); line-height:1;}
+  .left ul{list-style:none;}
+  .left li{font-family:'Caveat', cursive; font-size:20px; line-height:1.25; color:var(--ink); max-width:none; padding-left:1.1em; text-indent:-1.1em;}
+  .left li::before{content:"↳ "; color:var(--ink-soft);}
+  .ec .text .goto{
+    all:unset; cursor:pointer; display:inline-block; margin-top:12px;
+    font-family:'VT323', monospace; font-size:17px; color:var(--ink);
+    border-bottom:2px solid var(--c);
+  }
+  .ec .text .goto:focus-visible{outline:3px solid var(--lime); outline-offset:2px;}
+
+  /* photo snaps */
+  .snap{
+    position:absolute;
+    background:#fff;
+    padding:9px 9px 0;
+    box-shadow:0 8px 18px rgba(28,26,43,0.22);
+    transition:transform .25s ease, z-index 0s;
+  }
+  .snap .ph{aspect-ratio:4/5; overflow:hidden; background:#e9e2d0;}
+  .snap img{width:100%; height:100%; object-fit:cover; display:block;}
+  .snap .cap{
+    display:block; height:34px; padding:4px 2px 0;
+    font-family:'Caveat', cursive; font-size:18px; text-align:center; color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .snap::before{
+    content:""; position:absolute; top:-10px; left:50%;
+    width:66px; height:20px; transform:translateX(-50%) rotate(-4deg);
+    background:var(--c); opacity:.6;
+  }
+  .snap.a{top:0; left:0; width:74%; transform:rotate(-3deg); z-index:1;}
+  .snap.b{bottom:0; right:0; width:52%; transform:rotate(4deg); z-index:2;}
+  .snap.solo{position:relative; width:86%; transform:rotate(-2deg);}
+  .snap.b .ph{aspect-ratio:1/1;}
+  .snap:not(.empty){cursor:zoom-in;}
+  .snap:hover{transform:rotate(0) scale(1.05); z-index:3;}
+  .snap.empty .ph{
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:12px;
+    background:repeating-linear-gradient(45deg,#efe6cf,#efe6cf 10px,#e7dcc0 10px,#e7dcc0 20px);
+    border:2px dashed var(--periwinkle);
+    font-family:'VT323', monospace; font-size:16px; line-height:1.2; color:var(--ink-soft);
+  }
+  .snap.empty .cap{color:#a9a2c3;}
+
+  /* ================= 08 ACADEMIC ARTIFACTS ================= */
+  .art-feature{
+    display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:34px; align-items:start;
+  }
+  .specimen{
+    position:relative;
+    background:var(--ink);
+    padding:16px;
+    border-radius:6px;
+    box-shadow:8px 8px 0 var(--lime);
+    cursor:zoom-in;
+  }
+  .specimen img{width:100%; display:block; border-radius:2px;}
+  .specimen::before, .specimen::after{
+    content:""; position:absolute; width:22px; height:22px; border:2px solid var(--lime);
+  }
+  .specimen::before{top:6px; left:6px; border-right:0; border-bottom:0;}
+  .specimen::after{bottom:6px; right:6px; border-left:0; border-top:0;}
+  .tag-hang{
+    position:absolute; left:-14px; bottom:-26px; z-index:2;
+    background:#fffdf6; border:2px solid var(--ink); border-radius:4px 14px 14px 4px;
+    padding:6px 16px 6px 22px;
+    font-family:'Caveat', cursive; font-size:20px; color:var(--ink);
+    transform:rotate(-4deg);
+    box-shadow:3px 3px 0 rgba(0,0,0,0.25);
+  }
+  .tag-hang::before{
+    content:""; position:absolute; left:7px; top:50%; width:8px; height:8px; margin-top:-4px;
+    border-radius:50%; border:2px solid var(--ink);
+  }
+  .art-feature h3{font-family:'Unbounded', sans-serif; font-weight:900; font-size:clamp(21px,2.6vw,28px); line-height:1.1; margin:4px 0 12px;}
+  .art-feature .meta{font-family:'VT323', monospace; font-size:17px; color:var(--periwinkle); letter-spacing:1px;}
+  .art-feature p{margin-bottom:12px;}
+  .steps{
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;
+    margin:44px 0 10px; list-style:none; counter-reset:s;
+  }
+  .steps li{
+    position:relative; counter-increment:s;
+    background:#fffdf6; border:2px solid var(--ink); border-radius:12px;
+    padding:30px 16px 16px; max-width:none; font-size:14px; line-height:1.55;
+  }
+  .steps li::before{
+    content:counter(s);
+    position:absolute; top:-18px; left:14px;
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cyan); border:2px solid var(--ink);
+    font-family:'Unbounded', sans-serif; font-weight:900; font-size:15px; color:var(--ink);
+  }
+  .steps li:not(:last-child)::after{
+    content:"→"; position:absolute; right:-14px; top:50%; transform:translateY(-50%);
+    font-family:'Unbounded', sans-serif; font-weight:900; font-size:18px; color:var(--pink);
+    background:var(--paper); line-height:1; padding:2px 0; z-index:1;
+  }
+  .steps b{display:block; font-family:'Unbounded', sans-serif; font-size:14px; color:var(--ink); margin-bottom:4px;}
+
+  .blueprint{
+    margin-top:18px;
+    background:
+      linear-gradient(rgba(77,232,234,0.16) 1px, transparent 1px) 0 0/22px 22px,
+      linear-gradient(90deg, rgba(77,232,234,0.16) 1px, transparent 1px) 0 0/22px 22px,
+      #18206a;
+    border:2px solid var(--ink);
+    border-radius:16px;
+    padding:28px clamp(18px,3vw,32px) 30px;
+    color:#e8f6ff;
+    box-shadow:8px 8px 0 var(--cyan);
+  }
+  .blueprint .bp-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; align-items:baseline; margin-bottom:22px;}
+  .blueprint .bp-head span{font-family:'VT323', monospace; font-size:18px; color:var(--cyan); letter-spacing:1px;}
+  .blueprint .bp-head p{color:#c9d3ff; max-width:52ch; font-size:14px;}
+  .bp-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:30px 26px;}
+  @media (max-width:600px){ .bp-grid{grid-template-columns:minmax(0,1fr);} }
+  .bp-slot{
+    position:relative; aspect-ratio:4/3;
+    border:1.5px dashed rgba(77,232,234,0.75);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'VT323', monospace; font-size:16px; line-height:1.25; color:var(--cyan);
+    padding:14px;
+    background:rgba(11,11,26,0.25);
+  }
+  .bp-slot::before, .bp-slot::after{
+    content:""; position:absolute; width:14px; height:14px; border:2px solid var(--lime);
+  }
+  .bp-slot::before{top:-5px; left:-5px; border-right:0; border-bottom:0;}
+  .bp-slot::after{bottom:-5px; right:-5px; border-left:0; border-top:0;}
+  .bp-slot img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#0e1548; cursor:zoom-in;}
+  .bp-label{margin-top:12px;}
+  .bp-label b{display:block; font-family:'Unbounded', sans-serif; font-size:14px; color:#fff;}
+  .bp-label span{font-family:'VT323', monospace; font-size:16px; color:var(--cyan); letter-spacing:.5px;}
+
+  @media (max-width: 860px){
+    .ec, .ec:nth-of-type(even){grid-template-columns:minmax(0,1fr); grid-template-areas:"pics" "text";}
+    .ec .pics{width:100%; max-width:330px; height:350px;}
+    .art-feature{grid-template-columns:minmax(0,1fr);}
+    .award-feature{grid-template-columns:minmax(0,1fr);}
+    .award-feature .thumb{max-width:200px;}
+  }
+  @media (max-width: 600px){
+    .steps{grid-template-columns:minmax(0,1fr); gap:28px;}
+    .steps li:not(:last-child)::after{content:"↓"; right:auto; left:50%; top:auto; bottom:-24px; transform:translateX(-50%);}
+    .ticket{grid-template-columns:minmax(0,1fr);}
+    .ticket .stub{flex-direction:row; border-right:0; border-bottom:3px dashed var(--paper);}
+    .disc{gap:12px;}
+    .compass{width:84px; height:84px;}
+    .compass-row{gap:12px;}
+    .ec .pics{height:380px;}
+  }
+
   /* ================= APP DOCK ================= */
   .dock{
     position:fixed;
@@ -608,9 +999,12 @@
   <nav class="tabnav" id="tabnav">
     <button class="tab-btn active" data-target="cover"><span class="idx">01</span>Cover Page</button>
     <button class="tab-btn" data-target="bio"><span class="idx">02</span>Bio &amp; Statement</button>
-    <button class="tab-btn" data-target="credentials"><span class="idx">03</span>Resume &amp; Credentials</button>
+    <button class="tab-btn" data-target="credentials"><span class="idx">03</span>Résumé &amp; Coursework</button>
     <button class="tab-btn" data-target="creative"><span class="idx">04</span>Creative Work</button>
     <button class="tab-btn" data-target="whoami"><span class="idx">05</span>Who Am I</button>
+    <button class="tab-btn" data-target="honors"><span class="idx">06</span>Inventory &amp; Honors</button>
+    <button class="tab-btn" data-target="extras"><span class="idx">07</span>Extracurriculars</button>
+    <button class="tab-btn" data-target="artifacts"><span class="idx">08</span>Academic Artifacts</button>
   </nav>
 
   <div class="sheet-wrap">
@@ -660,7 +1054,7 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
 
     <!-- 03 RESUME & CREDENTIALS -->
     <section class="sheet" id="credentials" data-tag="FILE 03">
-      <div class="kicker">resume | certifications | credentials</div>
+      <div class="kicker">resume | coursework | exam scores</div>
       <h1 class="title">Résumé &amp; Records</h1>
       <div class="resume-actions">
         <a class="open-btn" href="NehaVajrala_Resume.pdf" target="_blank" rel="noopener">Open résumé in a new tab</a>
@@ -669,21 +1063,7 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
         <img src="resume.png" alt="Neha Vajrala's résumé: education, work experience, leadership, skills, and awards">
       </a>
 
-      <h2 class="sub">Awards &amp; Honors</h2>
-      <div class="cred-grid">
-        <div class="cred-card"><div class="stamp">AWARD · VEX ROBOTICS</div><h3>VEX World Championship Qualifier</h3><p>Qualified 3 consecutive years</p></div>
-        <div class="cred-card"><div class="stamp">AWARD · VEX ROBOTICS</div><h3>VEX State Championship Qualifier</h3><p>Qualified 4 times</p></div>
-        <div class="cred-card"><div class="stamp">AWARD · 3DE</div><h3>3DE Pitch Award</h3><p>Key-Ping Time, pitched at Accenture to industry professionals and school leadership</p></div>
-        <div class="cred-card"><div class="stamp">AWARD · COLLEGE BOARD</div><h3>AP Scholar with Distinction</h3><p>College Board</p></div>
-        <div class="cred-card"><div class="stamp">AWARD · SCHOLASTIC</div><h3>Gold Key, Mixed Media</h3><p>Scholastic Art &amp; Writing Awards</p></div>
-        <div class="cred-card"><div class="stamp">AWARD · SCHOLASTIC</div><h3>Silver Key, Drawing &amp; Illustration</h3><p>Scholastic Art &amp; Writing Awards</p></div>
-      </div>
-
-      <h2 class="sub">Certifications</h2>
-      <div class="cred-grid">
-        <div class="cred-card"><div class="stamp">CERT · 2026</div><h3 class="blank">Manufacturing Assessment</h3><p>NOCTI</p></div>
-      <!--  <div class="cred-card"><div class="stamp">CERT · [year]</div><h3 class="blank">[Certification name]</h3><p>[Issuing organization]</p></div> -->
-      </div>
+      <button class="moved" type="button" data-goto="honors">awards &amp; certificates now live in FILE 06 →</button>
 
       <h2 class="sub">Coursework &amp; Scores</h2>
       <div class="cred-grid">
@@ -708,7 +1088,7 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
       <h1 class="title">Creative Work</h1>
       <div class="gallery-jump">
         <a class="chip" href="#g-art">Physical Artwork</a>
-        <a class="chip" href="#g-photo">Photography</a>
+        <!-- <a class="chip" href="#g-photo">Photography</a> -->
         <a class="chip" href="#g-exp">Experimental Photography</a>
         <a class="chip" href="#g-design">Graphic Design &amp; Flyers</a>
       </div>
@@ -744,12 +1124,12 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
         </figure>
       </div>
 
+      <!-- PHOTOGRAPHY (hidden for now: delete this comment's opening and closing lines to bring it back)
       <div class="gallery-head" id="g-photo"><h2 class="sub">Photography</h2><span class="count">coming soon</span></div>
       <div class="gallery">
         <figure class="polaroid empty"><div class="ph">photo placeholder</div><figcaption><span class="t">[title]</span><span class="d">[short description]</span></figcaption></figure>
-      <!--  <figure class="polaroid empty"><div class="ph">photo placeholder</div><figcaption><span class="t">[title]</span><span class="d">[short description]</span></figcaption></figure>
-        <figure class="polaroid empty"><div class="ph">photo placeholder</div><figcaption><span class="t">[title]</span><span class="d">[short description]</span></figcaption></figure> -->
       </div>
+      -->
 
       <div class="gallery-head" id="g-exp"><h2 class="sub">Experimental Photography</h2><span class="count">coming soon</span></div>
       <div class="gallery">
@@ -831,10 +1211,385 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
       <div class="lined-block"><p class="blank">My results suggest that I’m empathetic, independent, and outspoken. I care deeply about people and fairness, and I’m not afraid to stand up for what I believe in. I enjoy connecting with others and taking on leadership roles, but I also value my independence and time alone. I tend to be idealistic and passionate, especially when something matters to me.</p></div>
     </section>
 
+    <!-- 06 INVENTORY & HONORS -->
+    <section class="sheet" id="honors" data-tag="FILE 06">
+      <div class="kicker">personality inventory | certificates | achievements</div>
+      <h1 class="title">Inventory &amp; Honors</h1>
+
+      <h2 class="sub">Personality Inventory</h2>
+      <div class="inv-grid">
+        <article class="inv-card">
+          <div class="top"><span>Color Test</span><span class="no">no. 01</span></div>
+          <div class="res">Blue</div>
+          <div class="sub">green close behind</div>
+          <div class="viz">
+            <ul class="bars">
+              <li><span>Blue</span><span class="track"><span class="fill" style="display:block;width:100%;background:#3f6bff"></span></span><span class="n">70</span></li>
+              <li><span>Green</span><span class="track"><span class="fill" style="display:block;width:77%;background:#27b46a"></span></span><span class="n">54</span></li>
+              <li><span>Orange</span><span class="track"><span class="fill" style="display:block;width:74%;background:#ff8a2a"></span></span><span class="n">52</span></li>
+              <li><span>Gold</span><span class="track"><span class="fill" style="display:block;width:64%;background:#d9b52f"></span></span><span class="n">45</span></li>
+            </ul>
+          </div>
+          <div class="two">
+            <div class="plus"><span class="lbl">works for me</span><p>Making sure people are heard and fixing what's broken around them feels like my purpose. The green side is where that turns into organizing, building new structures, and revitalizing things that stopped working.</p></div>
+            <div class="minus"><span class="lbl">working on</span><p>I take on too much because I feel responsible for whatever I see as broken, and sometimes I follow through at my own expense.</p></div>
+          </div>
+        </article>
+
+        <article class="inv-card">
+          <div class="top"><span>Shape &amp; Color Test</span><span class="no">no. 02</span></div>
+          <div class="res">Sensitive &amp; Spiritual</div>
+          <div class="sub">shape result</div>
+          <div class="viz">
+            <div class="shape-row"><div class="shape-no" aria-hidden="true">08</div><div class="k">trusts intuition,<br>needs a dream to<br>work toward</div></div>
+          </div>
+          <div class="two">
+            <div class="plus"><span class="lbl">works for me</span><p>I trust my moral judgment, and I don't stop at the first feeling. Emotion is my first read and logic always follows.</p></div>
+            <div class="minus"><span class="lbl">working on</span><p>Because I reevaluate so thoroughly, I disagree with myself and change my position more than people expect.</p></div>
+          </div>
+        </article>
+
+        <article class="inv-card">
+          <div class="top"><span>Compass Points</span><span class="no">no. 03</span></div>
+          <div class="res">North-East</div>
+          <div class="sub">north dominant · east subdominant</div>
+          <div class="viz">
+            <div class="compass-row">
+              <svg class="compass" viewBox="0 0 120 120" role="img" aria-label="Compass needle pointing north-east, closer to north">
+                <circle cx="60" cy="60" r="54" fill="#fff" stroke="#1c1a2b" stroke-width="2.5"/>
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#ece2cc" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <g font-family="Unbounded, sans-serif" font-weight="800" font-size="12" fill="#1c1a2b" text-anchor="middle">
+                  <text x="60" y="20">N</text><text x="104" y="64">E</text><text x="60" y="110">S</text><text x="16" y="64">W</text>
+                </g>
+                <g transform="rotate(30 60 60)">
+                  <path d="M60 18 L67 60 L53 60 Z" fill="#ff2fa0" stroke="#1c1a2b" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M60 102 L67 60 L53 60 Z" fill="#1c1a2b"/>
+                </g>
+                <circle cx="60" cy="60" r="5" fill="#c6ff3a" stroke="#1c1a2b" stroke-width="2"/>
+              </svg>
+              <div class="k"><b>N</b> leader, decisive,<br>fast-paced<br><b>E</b> idea-centered,<br>flexible, creative</div>
+            </div>
+          </div>
+          <div class="two">
+            <div class="plus"><span class="lbl">works for me</span><p>I'm a builder. I like organizing systems and starting new structures, especially when something has stalled out.</p></div>
+            <div class="minus"><span class="lbl">working on</span><p>Put two Norths in one group and there's friction over who's responsible for what, and two Norths can still work completely differently.</p></div>
+          </div>
+        </article>
+
+        <article class="inv-card">
+          <div class="top"><span>16 Personalities</span><span class="no">no. 04</span></div>
+          <div class="res">ENFP</div>
+          <div class="sub">the campaigner · near the middle on every axis</div>
+          <div class="viz">
+            <ul class="axes" aria-label="All four axes sit close to the middle">
+              <li><span>E</span><span class="rail"><span class="dot" style="left:46%"></span></span><span>I</span></li>
+              <li><span>N</span><span class="rail"><span class="dot" style="left:43%"></span></span><span>S</span></li>
+              <li><span>F</span><span class="rail"><span class="dot" style="left:43%"></span></span><span>T</span></li>
+              <li><span>P</span><span class="rail"><span class="dot" style="left:45%"></span></span><span>J</span></li>
+            </ul>
+          </div>
+          <div class="two">
+            <div class="plus"><span class="lbl">works for me</span><p>I apply critical thinking to everything, and landing near the middle on every axis says more about the test than about me.</p></div>
+            <div class="minus"><span class="lbl">working on</span><p>Staying with something once the exciting start is over.</p></div>
+          </div>
+        </article>
+
+        <article class="inv-card">
+          <div class="top"><span>DISC</span><span class="no">no. 05</span></div>
+          <div class="res">Level</div>
+          <div class="sub">an almost even blend of all four</div>
+          <div class="viz">
+            <div class="disc">
+              <figure>
+                <div class="plot"><i style="height:54%;background:#62b83a"></i><i style="height:50%;background:#e0352b"></i><i style="height:58%;background:#3f2fd0"></i><i style="height:46%;background:#f2cf4d"></i></div>
+                <div class="letters"><span>D</span><span>I</span><span>S</span><span>C</span></div>
+                <figcaption>natural (inside)</figcaption>
+              </figure>
+              <figure>
+                <div class="plot"><i style="height:30%;background:#62b83a"></i><i style="height:58%;background:#e0352b"></i><i style="height:74%;background:#3f2fd0"></i><i style="height:51%;background:#f2cf4d"></i></div>
+                <div class="letters"><span>D</span><span>I</span><span>S</span><span>C</span></div>
+                <figcaption>adapted (outside)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="two">
+            <div class="plus"><span class="lbl">works for me</span><p>I can be task-focused or people-focused, reserved or outgoing, depending on what the room needs, so it's easy for me to see where different people are coming from.</p></div>
+            <div class="minus"><span class="lbl">working on</span><p>Reading how strongly someone else feels about an issue. The steadiness I show on the outside can also look like I'm going along with the group when I'm still reevaluating.</p></div>
+          </div>
+        </article>
+
+        <div class="finep"><b>fine print:</b> I don't think any test fully captures a person. People answer the way they want to be seen, or the way they already see themselves, and most of my answers depend on the situation since I evaluate everything before I choose. Read these as a snapshot, not a verdict.</div>
+      </div>
+
+      <h2 class="sub" style="margin-top:48px">Certificates</h2>
+      <div class="ticket">
+        <div class="stub"><span>CERT</span><b>2026</b><span>admit one</span></div>
+        <div class="body">
+          <div class="stamp">END OF PATHWAY · CTAE</div>
+          <h3>Manufacturing Engineering</h3>
+          <p>End of Pathway Certificate, earned through the NOCTI manufacturing assessment after completing the engineering pathway.</p>
+        </div>
+      </div>
+      <!-- To add another certificate, copy the whole <div class="ticket">…</div> block above. -->
+
+      <h2 class="sub" style="margin-top:48px">Achievements</h2>
+      <div class="award-feature">
+        <div class="rosette">2nd<small>STATE</small></div>
+        <figure class="thumb" data-zoom data-t="GATSA Infographic" data-d="Energy Careers in Georgia · 2nd place statewide"><img src="GATSA Inforgraphic.jpg" alt="Infographic titled Energy Careers in Georgia" loading="lazy"></figure>
+        <div>
+          <div class="stamp" style="font-family:'VT323',monospace;font-size:15px;letter-spacing:1.5px;color:var(--periwinkle)">AWARD · GEORGIA TSA STATE CONFERENCE</div>
+          <h3>2nd in the State, Infographic Design</h3>
+          <p>My infographic on energy careers in Georgia placed second at the Georgia TSA (GATSA) state conference. Designed in Canva, and it lives in Creative Work too.</p>
+        </div>
+      </div>
+      <div class="badge-grid">
+        <div class="badge"><div class="seal" style="background:var(--cyan)">3×</div><div><div class="stamp">VEX ROBOTICS</div><h3>World Championship Qualifier</h3><p>3 consecutive years</p></div></div>
+        <div class="badge"><div class="seal" style="background:var(--cyan)">4×</div><div><div class="stamp">VEX ROBOTICS</div><h3>State Championship Qualifier</h3><p>Qualified 4 times</p></div></div>
+        <div class="badge"><div class="seal" style="background:var(--lime)">★</div><div><div class="stamp">3DE</div><h3>3DE Pitch Award</h3><p>Key-Ping Time, pitched at Accenture to industry professionals and school leadership</p></div></div>
+        <div class="badge"><div class="seal" style="background:var(--periwinkle)">AP</div><div><div class="stamp">COLLEGE BOARD</div><h3>AP Scholar with Distinction</h3><p>College Board</p></div></div>
+        <div class="badge"><div class="seal" style="background:#ffd23f">Au</div><div><div class="stamp">SCHOLASTIC</div><h3>Gold Key, Mixed Media</h3><p>Scholastic Art &amp; Writing Awards</p></div></div>
+        <div class="badge"><div class="seal" style="background:#d9dde6">Ag</div><div><div class="stamp">SCHOLASTIC</div><h3>Silver Key, Drawing &amp; Illustration</h3><p>Scholastic Art &amp; Writing Awards</p></div></div>
+      </div>
+    </section>
+
+    <!-- 07 EXTRACURRICULARS -->
+    <section class="sheet" id="extras" data-tag="FILE 07">
+      <div class="kicker">what I do outside class</div>
+      <h1 class="title">Extracurriculars</h1>
+      <p class="motto">the rule I keep coming back to: <mark>leave every space better than you found it.</mark></p>
+
+      <div class="legend"><span class="civic">civic &amp; legal</span><span class="build">engineering</span><span class="biz">business</span><span class="comm">community</span></div>
+      <nav class="ec-index" aria-label="Jump to an activity">
+        <a class="civic" href="#ec-gyjc">Youth Justice Coalition</a>
+        <a class="civic" href="#ec-sos">Secretary of State</a>
+        <a class="civic" href="#ec-court">Superior Court</a>
+        <a class="build" href="#ec-tsa">TSA</a>
+        <a class="build" href="#ec-vex">VEX Robotics</a>
+        <a class="biz" href="#ec-3de">3DE</a>
+        <a class="build" href="#ec-electrathon">Electrathon</a>
+        <a class="comm" href="#ec-sln">Student Leadership NORTH</a>
+        <a class="comm" href="#ec-sasa">SASA</a>
+        <a class="comm" href="#ec-bic">Best in Class</a>
+      </nav>
+
+      <!--
+        HOW TO ADD A PHOTO:
+        Find a slot that looks like this:
+          <figure class="snap a empty"><div class="ph">photo: …</div><span class="cap">caption</span></figure>
+        and change it to:
+          <figure class="snap a" data-t="Title" data-d="short line"><div class="ph"><img src="your-photo.jpg" alt="what's in the photo"></div><span class="cap">caption</span></figure>
+        (remove the word "empty", put the <img> inside .ph). Keep the letter a / b / solo, it sets where the photo sits.
+      -->
+
+      <article class="ec civic" id="ec-gyjc">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>at the Capitol / Sine Die</div><span class="cap">at the Capitol</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>phone bank night</div><span class="cap">phone banking</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">CIVIC</span>
+          <h3>Georgia Youth Justice Coalition, Northview Chapter</h3>
+          <div class="role">Co-founder &amp; Chapter President · grades 11-12</div>
+          <p>I started our chapter because the people around me had strong opinions about what was happening in Georgia and nowhere to take them. So the chapter runs on doing: phone banks, canvassing the neighborhoods around school, and sessions where I walk members through how an election works from registration to the final count. Before anyone argues about an issue, we lay it out from more than one side.</p>
+          <p>During the legislative session I went to the Capitol, including Sine Die, to lobby for bills and talk with community leaders about issues landing on young people and underrepresented communities, like data center expansion. I bring what I see there back to our meetings.</p>
+          <div class="left"><b>left behind</b><ul><li>a chapter Northview didn't have before</li><li>around 50 members who know how an election runs</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec civic" id="ec-sos">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>debate night</div><span class="cap">debate night</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>registration drive table</div><span class="cap">registration drive</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">CIVIC</span>
+          <h3>Georgia Secretary of State Student Ambassador</h3>
+          <div class="role">Ambassador · Debate Moderator · Student Leadership NORTH team</div>
+          <p>This is where civic engagement turned into logistics for me. I wrote candidate questions and helped host debates for State Senate 48, House 48 and House 50, then a separate debate for the Fulton County Commission. The first drew more than 300 people and the second more than 100.</p>
+          <p>Between debates I run voter registration drives with flyers and trifolds I designed, poll people in my community about what's affecting them, and sit in on city council and school board meetings in Johns Creek, Alpharetta and Fulton County. I also built the spreadsheet our team uses to log and track ambassador points.</p>
+          <div class="left"><b>left behind</b><ul><li>two debate nights, 400+ people in the room</li><li>a points tracker the whole team runs on</li></ul></div>
+          <button class="goto" type="button" data-goto="creative">see the flyers and trifolds →</button>
+        </div>
+      </article>
+
+      <article class="ec civic" id="ec-court">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>courthouse</div><span class="cap">Fulton County</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>donation drive boxes</div><span class="cap">back-to-school drive</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">LEGAL</span>
+          <h3>Fulton County Superior Court</h3>
+          <div class="role">High School Judicial Intern · Hon. Rachelle Carnesale</div>
+          <p>Most of the internship was watching how a courtroom actually runs: procedure, etiquette, and a long list of cases, including murder cases. Reading about due process is one thing. Watching it applied to a real person a few feet away is another, and it's a big part of why criminal defense is where I keep landing.</p>
+          <p>Outside the courtroom I worked with My Journey Matters, the judge's program. I reorganized its donation room into shelves and cabinets so it was clear what was running low, helped members with whatever they needed, and helped with the program's graduation. Before the school year I ran a back-to-school drive in my neighborhood and came back with four full boxes of toiletries, baby items and school supplies. I also competed in a moot court challenge and a mock trial challenge along the way.</p>
+          <div class="left"><b>left behind</b><ul><li>a donation room you can take inventory of</li><li>four boxes from one neighborhood drive</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec build" id="ec-tsa">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>STEM Academy</div><span class="cap">STEM Academy</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>Habitat build</div><span class="cap">Habitat build</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">ENGINEERING</span>
+          <h3>Northview Technology Student Association</h3>
+          <div class="role">Reporter (9) · Historian (10) · President (11-12)</div>
+          <p>When I became president, most of how the chapter ran lived in people's heads and group chats. I rebuilt it to outlast me: a chapter website, a membership database, Excel systems for points and honor cords, forms for everything, and documentation so the next officers don't start from scratch. Membership has tripled since.</p>
+          <p>The newer work points outward. We're organizing Habitat for Humanity builds and starting the chapter's first monthly STEM Academy, where local middle schoolers do hands-on projects, and I helped a nearby middle school get its own TSA chapter off the ground.</p>
+          <div class="left"><b>left behind</b><ul><li>a chapter that runs without me</li><li>3× the members</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec build" id="ec-vex">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>team at Worlds</div><span class="cap">Worlds</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>robot on the field</div><span class="cap">match day</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">ENGINEERING</span>
+          <h3>Northview VEX Robotics</h3>
+          <div class="role">Vice President · Team Lead · Lead Programmer &amp; Builder</div>
+          <p>Robotics is where I started, in eighth grade, as the new member handed the jobs no one else wanted. I taught myself CAD, C++ and competition strategy until I was the one people came to with questions, and now I write the curriculum new members learn from.</p>
+          <p>As VP of a four-team club I run logistics for the whole chapter, from local tournaments to the World Championship our team has qualified for three years in a row, and I keep my own team's engineering documentation and Gantt charts. I also visit Autrey Mill Middle School to mentor their new VEX IQ team, since I remember exactly what it's like to be new on a robotics team.</p>
+          <div class="left"><b>left behind</b><ul><li>a C++ and Fusion CAD curriculum</li><li>a middle school IQ team with a mentor</li></ul></div>
+          <button class="goto" type="button" data-goto="artifacts">see the robot CAD →</button>
+        </div>
+      </article>
+
+      <article class="ec biz" id="ec-3de">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>Key-Ping Time at Market Day</div><span class="cap">Market Day</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>pitch at Accenture</div><span class="cap">Accenture pitch</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">BUSINESS</span>
+          <h3>3DE by Junior Achievement</h3>
+          <div class="role">Case Team Lead (9-10) · CEO, Key-Ping Time (11) · Consultant (12)</div>
+          <p>3DE treats class like a consulting job: a real company hands over a problem and your team has a few weeks to solve it and pitch it. I've led more than 20 of those presentations, won four and made the finals twelve times.</p>
+          <p>Junior year I was CEO of Key-Ping Time, our Market Day business. We won the 3DE Pitch Award at Accenture, judged by industry professionals and school leadership, and on Market Day our coalition of businesses brought in 800 customers and $2.3k, the most of the four groups. This year I'm consulting for a company on a real business problem.</p>
+          <div class="left"><b>left behind</b><ul><li>4 wins, 12 finals</li><li>a business that turned a profit</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec build" id="ec-electrathon">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>the car</div><span class="cap">the car</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>notebook spread</div><span class="cap">the notebook</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">ENGINEERING</span>
+          <h3>Electrathon Car Team</h3>
+          <div class="role">Primary Engineering Notebooker · 2025-26 season</div>
+          <p>Every decision our team made on the car went through me in writing: meeting notes, design choices, modifications, progress, and the sketches behind them, drawn or transcribed by hand. By the end of the season that was more than 100 pages.</p>
+          <p>When a part breaks or gets redesigned, the notebook is how the team knows what was already tried and why. The team earned race awards this season, and the documentation behind that car is mine.</p>
+          <div class="left"><b>left behind</b><ul><li>100+ pages of engineering notebook</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec comm" id="ec-sln">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>career presentation</div><span class="cap">career talks</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>program event</div><span class="cap">SLN event</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">COMMUNITY</span>
+          <h3>Student Leadership NORTH</h3>
+          <div class="role">Operations Lead, Career Presentations (yr 1) · Program Ambassador (yr 2)</div>
+          <p>My first year I ran operations for our career presentations at feeder middle schools, handling scheduling and logistics, and gave an engineering-focused presentation myself. Altogether we talked with more than 60 middle schoolers about high school, planning ahead and how careers actually start.</p>
+          <p>Now I'm an ambassador for the program, promoting it and helping run its events, and I connect it with my Secretary of State ambassador team.</p>
+          <div class="left"><b>left behind</b><ul><li>60+ middle schoolers with a plan to start from</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec comm" id="ec-sasa">
+        <div class="pics">
+          <figure class="snap a empty"><div class="ph">photo:<br>garba night</div><span class="cap">garba night</span></figure>
+          <figure class="snap b empty"><div class="ph">photo:<br>potluck</div><span class="cap">potluck</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">COMMUNITY</span>
+          <h3>South Asian Student Association</h3>
+          <div class="role">Co-founder &amp; President</div>
+          <p>We started SASA to give South Asian students at Northview a space of their own and to share the culture with everyone else at school. It began with potlucks and grew into garba: two years in a row we brought other clubs and schools together for one night, with more than 60 people each time.</p>
+          <p>My part was the logistics, the planning, and coordinating with every other club involved, so everyone else could show up and dance.</p>
+          <div class="left"><b>left behind</b><ul><li>two garba nights, 60+ people each</li></ul></div>
+        </div>
+      </article>
+
+      <article class="ec comm" id="ec-bic">
+        <div class="pics">
+          <figure class="snap solo empty"><div class="ph">photo:<br>the classroom</div><span class="cap">Best in Class</span></figure>
+        </div>
+        <div class="text">
+          <span class="sticker">WORK</span>
+          <h3>Best in Class Education Center</h3>
+          <div class="role">Teacher Assistant · Jan 2026 - present</div>
+          <p>Half of the job is behind the scenes: grading, filing, and tracking how every student is progressing. The other half is sitting one-on-one with a kid who needs something explained a different way than it was in class.</p>
+          <p>I've also turned into the person who shows new employees how things run, which is close to a shift lead without the title.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 08 ACADEMIC ARTIFACTS -->
+    <section class="sheet" id="artifacts" data-tag="FILE 08">
+      <div class="kicker">research | engineering | build log</div>
+      <h1 class="title">Academic Artifacts</h1>
+
+      <div class="art-feature">
+        <figure class="specimen" data-zoom data-t="Bioconjugation-Enabled Avian Influenza Detection System" data-d="research poster">
+          <img src="bioconjugation-poster.jpg" alt="Research poster titled Bioconjugation-Enabled Avian Influenza Detection System, with sections on bioconjugation, the avian flu outbreak, the surveillance gap, and the RT-LAMP and lateral flow platform" loading="lazy">
+          <span class="tag-hang">specimen: avian flu test</span>
+        </figure>
+        <div>
+          <div class="meta">RESEARCH POSTER · MOLECULAR DIAGNOSTICS</div>
+          <h3>Bioconjugation-Enabled Avian Influenza Detection System</h3>
+          <p>Avian flu can spread through a flock before a single bird looks sick, and the most accurate test, RT-PCR, needs a lab, trained staff and hours of processing that rural farms don't have. Our poster proposes a detection system built for the field instead.</p>
+          <p>Primers tagged with FITC and biotin amplify viral RNA through RT-LAMP at a constant 60-65°C on a portable heat block, so there's no thermocycler. The dual-labeled DNA runs up a paper lateral flow strip, where gold nanoparticles grab one tag and streptavidin catches the other at the test line. A colored band shows up only if the virus is there.</p>
+          <p>Bioconjugation is what holds it together: it links a molecular event nobody can see to a line anybody can read.</p>
+          <div class="chip-row"><span class="chip">bioconjugation</span><span class="chip">RT-LAMP</span><span class="chip">lateral flow</span><span class="chip">field diagnostics</span></div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li><b>Collect</b>An oropharyngeal or cloacal swab goes into a buffer that keeps the viral RNA stable.</li>
+        <li><b>Amplify</b>RT-LAMP at 60-65°C, with FITC and biotin primers aimed at conserved regions of the flu genome.</li>
+        <li><b>Read</b>A colored band appears at the strip's test line only if the virus is present.</li>
+      </ol>
+
+      <h2 class="sub" style="margin-top:46px">Robot CAD Archive</h2>
+      <div class="blueprint">
+        <div class="bp-head">
+          <span>// every robot starts here before it touches metal</span>
+          <p>Season-by-season renders of our VEX robots, designed in Autodesk Fusion.</p>
+        </div>
+        <!-- HOW TO ADD A RENDER: put <img src="your-render.png" alt="what the robot is"> inside the matching .bp-slot and delete the placeholder text. -->
+        <div class="bp-grid">
+          <div>
+            <div class="bp-slot">render pending<br>▸ cad-2023-24.png</div>
+            <div class="bp-label"><b>2023-24 season</b><span>Over Under</span></div>
+          </div>
+          <div>
+            <div class="bp-slot">render pending<br>▸ cad-2024-25.png</div>
+            <div class="bp-label"><b>2024-25 season</b><span>High Stakes</span></div>
+          </div>
+          <div>
+            <div class="bp-slot">render pending<br>▸ cad-2025-26.png</div>
+            <div class="bp-label"><b>2025-26 season</b><span>Push Back</span></div>
+          </div>
+          <div>
+            <div class="bp-slot">render pending<br>▸ cad-2026-27.png</div>
+            <div class="bp-label"><b>2026-27 season</b><span>this year's build</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
 
-<footer>◆ archive last updated October 2026 ◆</footer>
+<footer>◆ archive last updated December 2026 ◆</footer>
 
 <div class="dock">
   <a class="i1" href="mailto:neha.vajrala@gmail.com" title="Email neha.vajrala@gmail.com" aria-label="Email Neha">✉</a>
@@ -861,7 +1616,7 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
   }
   buttons.forEach(btn=> btn.addEventListener('click', ()=> showTab(btn.dataset.target)));
 
-  document.querySelectorAll('.dock [data-goto]').forEach(b=>{
+  document.querySelectorAll('[data-goto]').forEach(b=>{
     b.addEventListener('click', ()=>{
       if (b.dataset.goto === 'top') window.scrollTo({top:0, behavior:'smooth'});
       else showTab(b.dataset.goto);
@@ -876,12 +1631,13 @@ Above all, Neha values initiative, curiosity, and empathy. She finds the greates
     if (!img) return;
     lbImg.src = img.src;
     lbImg.alt = img.alt;
-    document.getElementById('lb-t').textContent = fig.querySelector('.t')?.textContent || '';
-    document.getElementById('lb-d').textContent = fig.querySelector('.d')?.textContent || '';
+    document.getElementById('lb-t').textContent = fig.dataset.t || fig.querySelector('.t')?.textContent || fig.querySelector('.cap')?.textContent || '';
+    document.getElementById('lb-d').textContent = fig.dataset.d || fig.querySelector('.d')?.textContent || '';
     lb.classList.add('open');
   }
   function closeLightbox(){ lb.classList.remove('open'); }
-  document.querySelectorAll('.polaroid:not(.empty)').forEach(fig=>{
+  document.querySelectorAll('.polaroid:not(.empty), .snap:not(.empty), [data-zoom], .bp-slot:has(img)').forEach(fig=>{
+    fig.setAttribute('tabindex','0');
     fig.addEventListener('click', ()=> openLightbox(fig));
     fig.addEventListener('keydown', e=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(fig); } });
   });
